@@ -42,14 +42,7 @@ Best result: **0.9500 Macro-F1** on Malayalam (Original annotation setting).
 ├── configs/                # YAML configs per language/annotation-culture run
 ├── data/
 │   ├── raw/                 # Place downloaded CC-MMD datasets here (not included)
-│   └── preprocessing.py     # Tokenization, image resize/normalize, label mapping
-├── models/
-│   ├── text_encoder.py      # Qwen3.5-2B wrapper + masked mean pooling + projection
-│   ├── visual_encoder.py    # CLIP ViT-L/14 wrapper + projection
-│   ├── gcaf.py               # Cross-attention + adaptive sigmoid gate fusion module
-│   └── classifier.py        # MLP head + temperature-scaled softmax
 ├── train.py                 # Training loop (Focal Loss, WRS, cosine LR schedule)
-├── evaluate.py               # Threshold tuning + Macro-F1 / Accuracy evaluation
 ├── requirements.txt
 └── README.md
 ```
@@ -80,13 +73,9 @@ Each dataset includes multiple annotation-culture label sets (e.g., Original, Ir
 
 **Train** a model for a given language track / annotation culture:
 ```bash
-python train.py --config configs/tamil_original.yaml
+python train.py 
 ```
 
-**Evaluate** on the test split with threshold tuning:
-```bash
-python evaluate.py --checkpoint checkpoints/tamil_original_best.pt --config configs/tamil_original.yaml
-```
 
 Key hyperparameters (see `configs/`):
 - Batch size: 16, max epochs: 10 (early stopping on validation Macro-F1)
